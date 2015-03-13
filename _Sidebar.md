@@ -10,6 +10,8 @@
 
 [UART2 Routines](UART2 Routines)
 
+[Other I/O Notes](Other I/O Notes)
+
 ---
 
 [Non-volatile Loader](NVLoader)
