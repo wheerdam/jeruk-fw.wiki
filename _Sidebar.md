@@ -1,4 +1,4 @@
-http://wmulia.org/plp/jeruk/jeruk-logo.png
+![JERUK Logo](http://wmulia.org/plp/jeruk/jeruk-logo.png)
 
 [Code Organization](Home)
 
