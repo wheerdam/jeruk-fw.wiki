@@ -13,7 +13,7 @@ This document describes the organization of the JERUK board default bootloader. 
 ## Firmware Functions and Code Organization
 
 ### main.c ###
-`main.c` is the main source code and it contains calls to initialization routines and [TerminalInputProcessor the command input processor]. All board-specific initialization should be placed inside the `jeruk_init()` routine. `main.c` will call I/O-specific init routines from an external source code as more I/O functions are added. `main.c` currently only calls UART1 and UART2 initialization routines that reside in `wio.c`. Check out [TerminalInputProcessor the input processor page] to see how to support new terminal commands.
+`main.c` is the main source code and it contains calls to initialization routines and [TerminalInputProcessor](the command input processor). All board-specific initialization should be placed inside the `jeruk_init()` routine. `main.c` will call I/O-specific init routines from an external source code as more I/O functions are added. `main.c` currently only calls UART1 and UART2 initialization routines that reside in `wio.c`. Check out [TerminalInputProcessor the input processor page] to see how to support new terminal commands.
 
 ### wio.c ###
 `wio.c` contains [TerminalIO terminal I/O routines] such as reading/writing from/to the UART ports, some string routines, and parsing ASCII inputs into their literal values and vice versa. This file also contains [UART2Routines routines for UART2].
