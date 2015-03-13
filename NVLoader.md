@@ -14,8 +14,9 @@ Different devices have different page and row sizes! PIC32MX270F256B and all PIC
 
 `envy` can currently be invoked by sending the '`envy`' command to the terminal. `envy` provides a UART1 interface for the PIC32 Flash programming routines. The following is the packet structure for programming the flash memory through envy:
 
-a | b | c | d
-'n' or 0x6e | base address ID (1-byte) | size in bytes (2-bytes, 0-64KB) | byte stream with size specified in the previous field, broken into pages
+| a | b | c | d |
+|---|---|---|---|
+| 'n' or 0x6e | base address ID (1-byte) | size in bytes (2-bytes, 0-64KB) | byte stream with size specified in the previous field, broken into pages |
 
 envy will buffer 1KB (PIC32MX1XX/2XX) pages and return the character 'v' or 0x76 after a page has been written to flash. The transmitting host *must wait* after every 1KB of data until the 'v' character has been received before resuming the byte stream. Otherwise envy will miss your data because it is busy erasing the page and then writing the data to the flash memory page.
 
