@@ -21,10 +21,10 @@ PIC32MX270F256B requires at least MPLAB X 2.20 and XC32 1.32
 ## Firmware Functions and Code Organization
 
 ### main.c ###
-`main.c` is the main source code and it contains calls to initialization routines and [the command input processor](TerminalInputProcessor). All board-specific initialization should be placed inside the `jeruk_init()` routine. `main.c` will call I/O-specific init routines from an external source code as more I/O functions are added. `main.c` currently only calls UART1 and UART2 initialization routines that reside in `wio.c`. Check out [TerminalInputProcessor the input processor page] to see how to support new terminal commands.
+`main.c` is the main source code and it contains calls to initialization routines and [the command input processor](Terminal Input Processor). All board-specific initialization should be placed inside the `jeruk_init()` routine. `main.c` will call I/O-specific init routines from an external source code as more I/O functions are added. `main.c` currently only calls UART1 and UART2 initialization routines that reside in `wio.c`. Check out [the input processor page](Terminal Input Processor) to see how to support new terminal commands.
 
 ### wio.c ###
-`wio.c` contains [terminal I/O routines](TerminalIO) such as reading/writing from/to the UART ports, some string routines, and parsing ASCII inputs into their literal values and vice versa. This file also contains [routines for UART2](UART2Routines).
+`wio.c` contains [terminal I/O routines](Terminal IO) such as reading/writing from/to the UART ports, some string routines, and parsing ASCII inputs into their literal values and vice versa. This file also contains [routines for UART2](UART2 Routines).
 
 ### proccfg.h ###
 `proccfg.h` header contains processor-specific configuration such as fuse bits (DEVCFGx bits) and other constants pertinent to the board.
