@@ -1,5 +1,3 @@
-## Terminal I/O (wio) routines
-
 These routines reside in `wio.c`
 
 ### Globals (`wio.h`) ###
