@@ -18,29 +18,29 @@ The terminal is an infinite while loop that waits for an input from UART1 (block
 
 The line processor routine '`process_input()`' in `main.c` is where all supported terminal commands are checked against the latest input line. The routine calls the command parser for every possible terminal command, and if there is a match between the input from user and the supported command, it will then hand off control to the command routine. For example, the following is a snippet of the line processor where it handles either the '`rbyte`' or the '`range`' commands.
 
-{{{
+```
     else if(parse("rbyte",  OPR_HEX32))  cmd_rbyte();
     else if(parse("range",  OPR_RANGE))  cmd_range();
-}}}
+```
 
 If the input line from the user matches '`rbyte`' and its 32-bit ASCII hex operand, the `cmd_rbyte()` routine will be called and the line processor will return. *To support new commands for the terminal*, add another '`else if`' entry, call the parser and pass it the command token that you want to match and the type of operand that it takes, and call your external routine. The next section describes the operand types that are supported by the parser.
 
-{{{
+```
     // example for adding a command
     else if(parse("gobble", OPR_HEX32))  gobble();
-}}}
+```
 
 To extract the value of the operand for your routine to use, use the `parse_ascii_` functions from the [TerminalIO terminal I/O library]. For example, if your command takes a 32-bit word, you can use: 
 
-{{{
+```
  parse_ascii_hex_32(input_buf, length_of_your_command+1)
-}}}
+```
 
 E.g. if your command is `gobble`, you can use the following to extract the 32-bit operand and get an int value:
 
-{{{
+```
  int val = parse_ascii_hex_32(input_buf, 7);
-}}}
+```
 
 ## Command Parser
 
@@ -60,7 +60,7 @@ The command parser of the terminal is the '`parse()`' routine in `wio.c`. It tak
 
 To create a sub-terminal, you can include `wio.h` and implement a line-oriented terminal like the one in `main.c`. Here's an example code:
 
-{{{
+```
 #include "wio.h"
 
 void myterminal() {
@@ -82,4 +82,4 @@ void myterminal() {
       pnewl();
    }
 }
-}}}
+```
