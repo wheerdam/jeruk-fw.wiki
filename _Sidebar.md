@@ -4,6 +4,6 @@
 
 [Terminal I/O Routines](Terminal IO)
 
-[UART2 Routines](Uart 2 Routines)
+[UART2 Routines](UART2 Routines)
 
 [Non-volatile Loader](NVLoader)
