@@ -30,7 +30,7 @@ If the input line from the user matches '`rbyte`' and its 32-bit ASCII hex opera
     else if(parse("gobble", OPR_HEX32))  gobble();
 ```
 
-To extract the value of the operand for your routine to use, use the `parse_ascii_` functions from the [TerminalIO terminal I/O library]. For example, if your command takes a 32-bit word, you can use: 
+To extract the value of the operand for your routine to use, use the `parse_ascii_` functions from the [terminal I/O library](Terminal IO). For example, if your command takes a 32-bit word, you can use: 
 
 ```
  parse_ascii_hex_32(input_buf, length_of_your_command+1)
