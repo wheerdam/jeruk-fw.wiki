@@ -1,5 +1,3 @@
-## UART2 Routines
-
 These routines reside in `wio.c`
 
 ### UART2 Routines
