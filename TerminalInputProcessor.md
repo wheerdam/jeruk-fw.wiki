@@ -5,12 +5,12 @@ The terminal input processor resides in *main.c* and *wio.c* and is comprised of
 
 ## Line Buffering
 
-{{{
+```
 while(1) {
     wio_readline();
     process_input();
 }
-}}}
+```
 
 The terminal is an infinite while loop that waits for an input from UART1 (blocking read). The `wio_readline` routine from `wio.c` is used. The terminal has an 80 character buffer (`input_buf`) and an input index (`input_ptr`) defined in `wio.h`. Whenever the terminal receives a character other than carriage return (`0x0d`), it will store this character in the buffer, echo the character back, and increment `input_ptr`. The terminal will call the line processor when either the line buffer is full or the carriage return character is encountered (`0x0d`). `input_buf` array and `input_ptr` are *global* in `wio.h` and should not be written to by any other part of the firmware other than the `wio_readline` routine! You can provide your own buffer, pointer index, and a different character limit by using the `readline` function. You will have to write your parser if this is the case.
 
