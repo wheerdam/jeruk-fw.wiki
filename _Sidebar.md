@@ -1,3 +1,5 @@
+http://wmulia.org/plp/jeruk/jeruk-logo.png
+
 [Code Organization](Home)
 
 [Terminal Input Processor](Terminal Input Processor)
