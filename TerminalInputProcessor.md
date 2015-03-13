@@ -47,6 +47,8 @@ E.g. if your command is `gobble`, you can use the following to extract the 32-bi
 The command parser of the terminal is the '`parse()`' routine in `wio.c`. It takes a command literal to match and the operand it expects. `parse()` uses `input_buf` and `input_ptr` from `wio.h` as inputs. The command and its operand (if there is one) must be separated by a single space. The parser returns 1 if the command literal matches, the length of the input is correct, and the operand is valid, the parser will return 0 otherwise. The following is a table of operand types that the command parser supports:
 
 {
+| Operand Code | Description |
+| ------------ | ----------- |
 | OPR_NONE | No operand, the parser only expects the command literal to match |
 | OPR_HEX32 | 32-bit operand in 8-digit hex ASCII, all lowercase (e.g. 'a0004000') |
 | OPR_HEX8 | 8-bit operand in 2-digit hex ASCII, all lowercase (e.g. '7f') |
