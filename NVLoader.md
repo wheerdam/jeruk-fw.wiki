@@ -14,9 +14,8 @@ Different devices have different page and row sizes! PIC32MX270F256B and all PIC
 
 `envy` can currently be invoked by sending the '`envy`' command to the terminal. `envy` provides a UART1 interface for the PIC32 Flash programming routines. The following is the packet structure for programming the flash memory through envy:
 
-| a | b | c | d |
-|---|---|---|---|
 | 'n' or 0x6e | base address ID (1-byte) | size in bytes (2-bytes, 0-64KB) | byte stream with size specified in the previous field, broken into pages |
+|:---|:---|:---|:---|
 
 envy will buffer 1KB (PIC32MX1XX/2XX) pages and return the character 'v' or 0x76 after a page has been written to flash. The transmitting host *must wait* after every 1KB of data until the 'v' character has been received before resuming the byte stream. Otherwise envy will miss your data because it is busy erasing the page and then writing the data to the flash memory page.
 
@@ -26,7 +25,8 @@ envy divides the flash memory into 64KB segments. The base address ID is used to
 
 The following example will write 0xde 0xad 0xbe 0xef to the beginning of slot 1 (0x9d010000):
 
-|| 'n' || 0x01 || 0x00 0x04 (big endian) || 0xde 0xad 0xbe 0xef ||
+| 'n' | 0x01 | 0x00 0x04 (big endian) | 0xde 0xad 0xbe 0xef |
+|:---|:---|:---|:---|
 
 Flash memory 0x9d010000 will contain the following after a successful operation (with the rest of the 1KB page filled with 0xff):
 
@@ -34,7 +34,8 @@ Flash memory 0x9d010000 will contain the following after a successful operation 
 
 Use the following packet to jump to a segment:
 
-|| 'j' or 0x6a || base address ID (1-byte) ||
+| 'j' or 0x6a | base address ID (1-byte) |
+|:---|:---|
 
 ### envy Routines
 
