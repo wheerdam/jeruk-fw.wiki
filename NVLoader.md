@@ -39,26 +39,26 @@ Use the following packet to jump to a segment:
 
 ### envy Routines
 
-#####```unsigned int NVMUnlock(unsigned int nvmop)```
+|```unsigned int NVMUnlock(unsigned int nvmop)```|
+|:---|
+| Perform the specified NVM operation. Refer to the Flash programming specification for details on the unlocking of NVM feature and specific NVM ops. Use this routine with caution. Returns the WRERR (0x2000) and LVDERR (0x1000) bits. Returns 0 if operation was successful. |
 
- Perform the specified NVM operation. Refer to the Flash programming specification for details on the unlocking of NVM feature and specific NVM ops. Use this routine with caution. Returns the WRERR (0x2000) and LVDERR (0x1000) bits. Returns 0 if operation was successful.
+|```unsigned int envy_write_word(void* address, unsigned int data)```|
+|:---|
+| Write a word of data (32-bit) to the specified address. The address can be virtual or physical. Returns WRERR/LVDERR (0 on successful operation). Note: write can only clear the bits, erase the page first to set the whole page to 1s. |
 
-#####```unsigned int envy_write_word(void* address, unsigned int data)```
+|```unsigned int envy_write_row(void* address, void* data)```|
+|:---|
+| Write a row of data starting from the specified address (virtual/physical). A row on the PIC32MX1xx/2xx family is 128 bytes. Returns WRERR/LVDERR (0 on successful operation). Note: write can only clear the bits, erase the page first to set the whole page to 1s.|
 
- Write a word of data (32-bit) to the specified address. The address can be virtual or physical. Returns WRERR/LVDERR (0 on successful operation). Note: write can only clear the bits, erase the page first to set the whole page to 1s.
+|```unsigned int envy_erase_page(void* address)```|
+|:---|
+| Erase the page specified by the address. Make sure that the address is page aligned (1KB or 0x400 for PIC32MX1xx/2xx). A Flash memory page needs to be erased first before it is written. I.e. if the user only wants to write to a specific word or row, the user must buffer the whole page, erase, make the change on the buffer, then write back the buffer to the page. Returns WRERR/LVDERR (0 on successful operation). |
 
-#####```unsigned int envy_write_row(void* address, void* data)```
+|```void envy_write_stream(unsigned int base_offset, unsigned int size)```|
+|:---|
+| See envy packet structure above. Read a byte stream off UART1 and write to flash memory from base address of flash memory + `base_offset` up to the specified size in bytes. This routine buffers up to each page boundary before performing an erase/write cycle for the page. The routine will send back 'v' if the write is successful. It will halt otherwise (erase or write error). `base_offset` must be page-aligned. `size` does not have to be page-aligned (envy will pad 1s to page boundary). |
 
- Write a row of data starting from the specified address (virtual/physical). A row on the PIC32MX1xx/2xx family is 128 bytes. Returns WRERR/LVDERR (0 on successful operation). Note: write can only clear the bits, erase the page first to set the whole page to 1s.
-
-#####```unsigned int envy_erase_page(void* address)```
-
- Erase the page specified by the address. Make sure that the address is page aligned (1KB or 0x400 for PIC32MX1xx/2xx). A Flash memory page needs to be erased first before it is written. I.e. if the user only wants to write to a specific word or row, the user must buffer the whole page, erase, make the change on the buffer, then write back the buffer to the page. Returns WRERR/LVDERR (0 on successful operation).
-
-#####```void envy_write_stream(unsigned int base_offset, unsigned int size)```
-
- See envy packet structure above. Read a byte stream off UART1 and write to flash memory from base address of flash memory + `base_offset` up to the specified size in bytes. This routine buffers up to each page boundary before performing an erase/write cycle for the page. The routine will send back 'v' if the write is successful. It will halt otherwise (erase or write error). `base_offset` must be page-aligned. `size` does not have to be page-aligned (envy will pad 1s to page boundary).
-
-#####```void envy()```
-
- Invoke envy.
+|```void envy()```|
+|:---|
+| Invoke envy. |
