@@ -1,5 +1,3 @@
-![JERUK Board](http://wmulia.org/plp/jeruk/jeruk-photo-1.jpg)
-
 Refer to http://wmulia.org/plp/jeruk for general overview of the board, principles of operations, I/O organization, and program loading routines.
 
 This document describes the organization of the JERUK board default bootloader. The bootloader provides the following functions for users / programmers of the board:
