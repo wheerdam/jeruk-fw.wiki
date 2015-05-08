@@ -14,7 +14,7 @@ These routines reside in `wio.c`
 
 | ```void init_uart1(int pbclock, int baud)``` |
 |:---|
-| Initialize UART1 given the peripheral clock (in Hz) and baud rate. Called by the bootloader to setup the terminal interface with 57600 baud rate. This routine will configure UART1 with 8 data bits, no parity, and 1 stop bit. |
+| Initialize UART1 given the peripheral clock (in Hz) and baud rate. Called by the bootloader to setup the terminal interface with 115200 baud rate. This routine will configure UART1 with 8 data bits, no parity, and 1 stop bit. |
 
 |```void print(char* buf)```|
 |:---|
