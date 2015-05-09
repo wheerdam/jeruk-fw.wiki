@@ -38,17 +38,17 @@ To extract the value of the operand for your routine to use, use the operand ret
 
 ## Command Parser
 
-The command parser of the terminal is the '`parse()`' routine in `wio.c`. It takes a command literal to match and the operand it expects. `parse()` uses `wio_line` from `wio.h`. The command and its operand (if there is one) must be separated by a single space. The parser returns 1 and populate the operand return variables (if necessary) if, and only if: the command literal matches, the length of the input is correct, and the operand is valid. The parser will return 0 otherwise. The following is a table of operand types that the command parser supports:
+The command parser of the terminal is the '`parse()`' routine in `wio.c`. It takes a command literal to match and the operand it expects. `parse()` uses `wio_line` from `wio.h`. The command and its operand (if there is one) must be separated by a single space. The parser returns 1 and populates the operand return variables (if necessary) if, and only if: the command literal matches, the length of the input is correct, and the operand is valid. The parser will return 0 otherwise. The following is a table of operand types that the command parser supports:
 
-Operand Code | Description | Return Type |
+Operand Code | Description | Return Var. |
 ------------ | ----------- | ----------- |
 OPR_NONE | No operand, the parser only expects the command literal to match | - |
-OPR_HEX32 | 32-bit operand in 8-digit hex ASCII, all lowercase (e.g. 'a0004000') | int |
+OPR_HEX32 | 32-bit operand in 8-digit hex ASCII, all lowercase (e.g. 'a0004000') | int1 |
 OPR_HEX8 | 8-bit operand in 2-digit hex ASCII, all lowercase (e.g. '7f') | char |
-OPR_DEC6 | 6-digit decimal (e.g. '115200' or '009600') | int |
-OPR_RANGE | Two 32-bit operands in 8-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 a0004200')| int int |
-OPR_ADVAL | 32-bit address and 8-bit value pair, 8- and 2-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 7f') | int char |
-OPR_ADBIT | 32-bit address and 8-bit value pair, 8-digit hex ASCII and 8-bit binary ASCII, separate by a space (e.g. 'a0004020 00110101') | int int |
+OPR_DEC6 | 6-digit decimal (e.g. '115200' or '009600') | int1 |
+OPR_RANGE | Two 32-bit operands in 8-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 a0004200')| int1 int2 |
+OPR_ADVAL | 32-bit address and 8-bit value pair, 8- and 2-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 7f') | int1 char |
+OPR_ADBIT | 32-bit address and 8-bit value pair, 8-digit hex ASCII and 8-bit binary ASCII, separate by a space (e.g. 'a0004020 00110101') | int1 int2 |
 OPR_BIN | 1-bit operand in binary ASCII (e.g. '0' or '1') | char |
 OPR_BIN8 | 8-bit operand in binary ASCII (e.g. '00001101') | char |
 
@@ -70,7 +70,7 @@ void myterminal() {
       if parse("quit", OPR_NONE) {
          stop = 1;                                   // quit this terminal
       } else if parse("work", OPR_HEX32) {
-         operand = parse_ascii_hex_32(wio_line.data, 5);
+         operand = wio_opr_int1;
          work(operand);
       } else {
          print("Invalid command");                   // no match
