@@ -52,7 +52,7 @@ These routines reside in `wio.c`
 
 |```char parse(char* cmd, char opr_type)```|
 |:---|
-| Parse the string buffer `input_buf` for `cmd` and its operand. This routine also uses `input_ptr` to detect the end of the buffer. `input_buf`, `input_ptr`, and operand types are defined in `wio.h`. See [TerminalInputProcessor the Terminal Input Processor] page to see how to use this routine to create your own terminal. This routine will return a 1 if the command string and the operand type match the input line. It will return 0 otherwise. |
+| Parse the string buffer `wio_line.data` for `cmd` and its operand. This routine also uses `wio_line.size` to detect the end of the buffer. The `wio_line` input buffer and operand types are defined in `wio.h`. See [TerminalInputProcessor the Terminal Input Processor] page to see how to use this routine to create your own terminal. This routine will return a 1 if the command string and the operand type match the input line. It will return 0 otherwise. |
 
 ### Parse ASCII String and Return Literal Values
 
