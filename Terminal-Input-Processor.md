@@ -48,7 +48,7 @@ OPR_HEX8 | 8-bit operand in 2-digit hex ASCII, all lowercase (e.g. '7f') | char 
 OPR_DEC6 | 6-digit decimal (e.g. '115200' or '009600') | int1 |
 OPR_RANGE | Two 32-bit operands in 8-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 a0004200')| int1 int2 |
 OPR_ADVAL | 32-bit address and 8-bit value pair, 8- and 2-digit hex ASCII, all lowercase, separated by a space (e.g. 'a0004000 7f') | int1 char |
-OPR_ADBIT | 32-bit address and 8-bit value pair, 8-digit hex ASCII and 8-bit binary ASCII, separate by a space (e.g. 'a0004020 00110101') | int1 int2 |
+OPR_ADBIT | 32-bit address and 8-bit value pair, 8-digit hex ASCII and 8-bit binary ASCII, separate by a space (e.g. 'a0004020 00110101') | int1 char |
 OPR_BIN | 1-bit operand in binary ASCII (e.g. '0' or '1') | char |
 OPR_BIN8 | 8-bit operand in binary ASCII (e.g. '00001101') | char |
 
