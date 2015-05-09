@@ -38,7 +38,7 @@ To extract the value of the operand for your routine to use, use the operand ret
 
 ## Command Parser
 
-The command parser of the terminal is the '`parse()`' routine in `wio.c`. It takes a command literal to match and the operand it expects. `parse()` uses `wio_line` from `wio.h`. The command and its operand (if there is one) must be separated by a single space. The parser returns 1 if the command literal matches, the length of the input is correct, and the operand is valid, the parser will return 0 otherwise. The following is a table of operand types that the command parser supports:
+The command parser of the terminal is the '`parse()`' routine in `wio.c`. It takes a command literal to match and the operand it expects. `parse()` uses `wio_line` from `wio.h`. The command and its operand (if there is one) must be separated by a single space. The parser returns 1 and populate the operand return variables (if necessary) if, and only if: the command literal matches, the length of the input is correct, and the operand is valid. The parser will return 0 otherwise. The following is a table of operand types that the command parser supports:
 
 Operand Code | Description | Return Type |
 ------------ | ----------- | ----------- |
