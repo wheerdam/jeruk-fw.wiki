@@ -2,13 +2,9 @@ These routines reside in `wio.c`
 
 ### Globals (`wio.h`)
 
-| ```char input_buf[80]``` |
+| ```wio_line_buf wio_line``` |
 |:---|
-| 80-character input buffer used by the `parse` routine. |
-
-|```char input_ptr```|
-|:---|
-|End-of-buffer pointer for `input_buf`.|
+| 80-character input buffer used by the `parse` routine. `wio_line_buf` is a struct with two members: size of the line and an 80-character buffer. |
 
 ### UART1 Terminal I/O Routines
 
@@ -46,7 +42,7 @@ These routines reside in `wio.c`
 
 |```void wio_readline()```|
 |:---|
-| Like readline, but use built-in line buffer and limit to 80 characters. Use this function to use the included parser |
+| Like readline, but use built-in line buffer and limit to 80 characters. Use this function to use the included parser. |
 
 ### String Routines ###
 
