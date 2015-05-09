@@ -30,10 +30,10 @@ If the input line from the user matches '`rbyte`' and its 32-bit ASCII hex opera
     else if(parse("gobble", OPR_HEX32))  gobble();
 ```
 
-To extract the value of the operand for your routine to use, use the operand return variables. The `parse()` function populates either `wio_opr_int1`, `wio_opr_int2`, or `wio_opr_char` depending on the operand type if parsing was successful. These two variables are declared in `wio.h`. For example, to retrieve the operand of the command above, do the following:
+To extract the value of the operand for your routine to use, use the operand return variables. The `parse()` function populates either `wio_opr_int1`, `wio_opr_int2`, or `wio_opr_char` depending on the operand type if parsing was successful. These three variables are declared in `wio.h`. For example, to retrieve the operand of the command above, do the following:
 
 ```
- int val = wio_opr_int;
+ int val = wio_opr_int1;
 ```
 
 ## Command Parser
