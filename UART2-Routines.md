@@ -21,3 +21,7 @@ These routines reside in `wio.c`
 |```void u2_write(char a)```|
 |:---|
 | Write a character to UART2. |
+
+|```void uart_forward()```|
+|:---|
+| Forward data between UART1 and UART2. Transforms the JERUK board into a USB-to-serial adapter. Reset the board to gain back control. |
