@@ -46,7 +46,7 @@ These routines reside in `wio.c`
 
 |```void wio_readline()```|
 |:---|
-| Like readline, but use input_buf, input_ptr, and limit to 80 characters. |
+| Like readline, but use built-in line buffer and limit to 80 characters. Use this function to use the included parser |
 
 ### String Routines ###
 
