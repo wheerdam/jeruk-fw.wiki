@@ -9,7 +9,7 @@ Adddress Range | Description |
 
 Adddress Range | Description |
 ------------ | ----------- |
-0x9D000000 - 0x9D03FFFF | Program Flash |
-0x80000000 - 0x8000FFFF | RAM |
-0xbf886020 | Port A (LEDs) |
-0xbf886120 | Port B (Switches) |
+`9D000000 - 9D03FFFF` | Program Flash |
+`80000000 - 8000FFFF` | RAM |
+`bf886020` | Port A (LEDs) |
+`bf886120` | Port B (Switches) |
