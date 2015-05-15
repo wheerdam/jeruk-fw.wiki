@@ -2,8 +2,8 @@
 
 Adddress Range | Description |
 ------------ | ----------- |
-0x1D000000 - 0x1D03FFFF | Program Flash |
-0x00000000 - 0x0000FFFF | RAM |
+`1D000000 - 1D03FFFF` | Program Flash |
+`00000000 - 0000FFFF` | RAM |
 
 ## Virtual Memory Map
 
