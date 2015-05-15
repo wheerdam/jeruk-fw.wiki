@@ -21,4 +21,4 @@
 ---
 
 [Reference Documents](Reference Documents)
-[PIC32MX270 Memory Map](Memory Map)
+[Memory Map](PIC32MX270 Memory Map)
